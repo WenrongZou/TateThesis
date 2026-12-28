@@ -1,1 +1,15 @@
 import TateThesis.Basic
+import TateThesis.GlobalTheory.Adele
+import TateThesis.GlobalTheory.HeckeCharacter
+import TateThesis.GlobalTheory.Idele
+import TateThesis.GlobalTheory.LFunction
+import TateThesis.GlobalTheory.PoissonSummation
+import TateThesis.GlobalTheory.SchwartzBruhat
+import TateThesis.GlobalTheory.ZetaIntegral
+import TateThesis.LocalTheory.AdditiveCharacter
+import TateThesis.LocalTheory.LocalFactor
+import TateThesis.LocalTheory.QuasiCharacter
+import TateThesis.LocalTheory.SchwartzBruhat
+import TateThesis.LocalTheory.ZetaIntegral
+import TateThesis.RestrictedProduct.Character
+import TateThesis.RestrictedProduct.Measure
