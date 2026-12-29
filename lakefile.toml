@@ -12,7 +12,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "933f08d5687ea59dad878b056e012627de0e93ca"
+rev = "a733393593987437881d37db702589a4ebb79bc0"
 
 [[lean_lib]]
 name = "TateThesis"

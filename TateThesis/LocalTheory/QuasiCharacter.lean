@@ -87,21 +87,9 @@ lemma continuous_norm : Continuous fun x ↦ ‖(χ x : ℂ)‖ :=
   (Units.continuous_val.comp (map_continuous χ)).norm
 
 theorem norm_eq_one_of_isCompact {G : Type*} [Group G] [TopologicalSpace G] (χ : Χ(G))
-    {S : Subgroup G} (hS : IsCompact (S : Set G)) {u : G}
-    (hu : u ∈ S) : ‖(χ u : ℂ)‖ = 1 := by
-  obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn χ.continuous_norm.continuousOn
-  have h_le : ∀ v ∈ S, ‖(χ v : ℂ)‖ ≤ 1 := by
-    intro v hv
-    by_contra! h
-    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C h
-    apply hn.not_ge
-    rw [← norm_pow, ← Units.val_pow_eq_pow_val, ← norm_norm, ← map_pow]
-    exact hC _ (S.pow_mem hv n)
-  have h_ge : ∀ v ∈ S, 1 ≤ ‖(χ v : ℂ)‖ := by
-    intro v hv
-    rw [← inv_le_one₀ (Units.norm_pos (χ v)), ← norm_inv, ← Units.val_inv_eq_inv_val, ← map_inv]
-    exact h_le v⁻¹ (inv_mem hv)
-  exact (h_le _ hu).antisymm <| h_ge _ hu
+    {S : Subgroup G} (hS : IsCompact (S : Set G)) {u : G} (hu : u ∈ S) : ‖(χ u : ℂ)‖ = 1 :=
+  (S.map (χ : G →* ℂˣ)).norm_eq_one_of_isCompact_of_mem (hS.image (map_continuous χ))
+    (Subgroup.mem_map_of_mem _ hu)
 
 end General
 
