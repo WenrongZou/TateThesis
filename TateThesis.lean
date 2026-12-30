@@ -1,5 +1,11 @@
 import TateThesis.Basic
+import TateThesis.ForMathlib.NumberTheory.LocalField
+import TateThesis.ForMathlib.RingTheory.Trace
+import TateThesis.ForMathlib.Topology.Algebra.Group.LocallyCompactSubgroup
+import TateThesis.ForMathlib.Topology.Algebra.PontryaginDual
+import TateThesis.GlobalTheory.AdditiveCharacter
 import TateThesis.GlobalTheory.Adele
+import TateThesis.GlobalTheory.Completion
 import TateThesis.GlobalTheory.HeckeCharacter
 import TateThesis.GlobalTheory.Idele
 import TateThesis.GlobalTheory.LFunction
@@ -7,7 +13,10 @@ import TateThesis.GlobalTheory.PoissonSummation
 import TateThesis.GlobalTheory.SchwartzBruhat
 import TateThesis.GlobalTheory.ZetaIntegral
 import TateThesis.LocalTheory.AdditiveCharacter
+import TateThesis.LocalTheory.LaurentSeries
 import TateThesis.LocalTheory.LocalFactor
+import TateThesis.LocalTheory.PadicAlgebra
+import TateThesis.LocalTheory.PontryaginDual
 import TateThesis.LocalTheory.QuasiCharacter
 import TateThesis.LocalTheory.SchwartzBruhat
 import TateThesis.LocalTheory.ZetaIntegral
