@@ -6,10 +6,13 @@ Authors: Wenrong Zou
 module
 
 public import Mathlib.NumberTheory.LocalField.Basic
-public import Mathlib.NumberTheory.Padics.WithVal
-public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.RingTheory.Trace.Basic
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import TateThesis.ForMathlib.NumberTheory.Padics.RingHom
+public import TateThesis.ForMathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Local fields of characteristic zero as `ℚ_[p]`-algebras
@@ -46,53 +49,17 @@ omit [TopologicalSpace F] [IsNonarchimedeanLocalField F]
 lemma valuation_intCast_le_one (n : ℤ) : valuation F n ≤ 1 :=
   intCast_mem (valuation F).integer n
 
-lemma valuation_intCast_eq_one (h : valuation F p < 1) {n : ℤ} (hn : ¬ (p : ℤ) ∣ n) :
-    valuation F n = 1 := by
-  obtain ⟨a, b, hab⟩ := (Nat.prime_iff_prime_int.mp hp.out).coprime_iff_not_dvd.mpr hn
-  refine (valuation_intCast_le_one n).eq_of_not_lt fun hlt ↦ (map_one (valuation F)).not_lt ?_
-  rw [← Int.cast_one, ← hab]
-  push_cast
-  refine Valuation.map_add_lt _ ?_ ?_ <;> rw [map_mul]
-  · exact (mul_le_of_le_one_left' (valuation_intCast_le_one a)).trans_lt h
-  · exact (mul_le_of_le_one_left' (valuation_intCast_le_one b)).trans_lt hlt
-
-lemma valuation_ratCast_le_one (h : valuation F p < 1) {q : ℚ} (hq : ‖(q : ℚ_[p])‖ ≤ 1) :
-    valuation F q ≤ 1 := by
-  rw [Padic.norm_rat_le_one_iff_padicValuation_le_one, Rat.padicValuation_le_one_iff] at hq
-  have := valuation_intCast_eq_one (n := q.den) h (mod_cast hq)
-  rw [Rat.cast_def, map_div₀, ← Int.cast_natCast, this, div_one]
-  exact valuation_intCast_le_one _
-
 end
 
-variable [CharZero F]
-
-lemma tendsto_ratCast (h : valuation F p < 1) :
-    Filter.Tendsto ((↑) : ℚ → F) (Filter.comap ((↑) : ℚ → ℚ_[p]) (𝓝 0)) (𝓝 0) := by
+omit hp in
+lemma isTopologicallyNilpotent_natCast (h : valuation F p < 1) :
+    IsTopologicallyNilpotent (p : F) := by
   refine (IsValuativeTopology.hasBasis_nhds_zero' F).tendsto_right_iff.mpr fun γ hγ ↦ ?_
   obtain ⟨n, hn⟩ := exists_pow_lt₀ h (Units.mk0 γ hγ)
-  have hball := Metric.closedBall_mem_nhds (0 : ℚ_[p])
-    (show (0 : ℝ) < (p : ℝ) ^ (-n : ℤ) by have := hp.out.pos; positivity)
-  filter_upwards [Filter.preimage_mem_comap hball] with q hq
-  have hq' : ‖((q / p ^ n : ℚ) : ℚ_[p])‖ ≤ 1 := by
-    push_cast
-    rw [norm_div, Padic.norm_p_pow]
-    exact div_le_one_of_le₀ (by simpa using hq) (by positivity)
-  have hv := valuation_ratCast_le_one h hq'
-  have hpF : valuation F p ≠ 0 := by simp [hp.out.ne_zero]
-  push_cast at hv
-  rw [map_div₀, map_pow, div_le_one₀ (pow_pos (pos_iff_ne_zero.mpr hpF) n)] at hv
-  exact hv.trans_lt hn
+  filter_upwards [Filter.eventually_ge_atTop n] with m hm
+  simpa using (pow_le_pow_right_of_le_one h.le hm).trans_lt hn
 
-lemma uniformContinuous_ratCast_withVal (h : valuation F p < 1) :
-    letI := IsTopologicalAddGroup.rightUniformSpace F
-    UniformContinuous ((Rat.castHom F).comp
-      (WithVal.equiv (Rat.padicValuation p)).toRingHom) := by
-  let := IsTopologicalAddGroup.rightUniformSpace F
-  have := isUniformAddGroup_of_addCommGroup (G := F)
-  refine uniformContinuous_of_tendsto_zero ?_
-  rw [(Padic.isUniformInducing_cast_withVal (p := p)).isInducing.nhds_eq_comap, map_zero]
-  exact (tendsto_ratCast h).comp (Filter.tendsto_comap_iff.mpr Filter.tendsto_comap)
+variable [CharZero F]
 
 variable (F p) in
 /-- The continuous embedding `ℚ_[p] → F` into a local field of characteristic zero and residue
@@ -100,13 +67,13 @@ characteristic `p`. -/
 noncomputable def padicRingHom (h : valuation F p < 1) : ℚ_[p] →+* F :=
   letI := IsTopologicalAddGroup.rightUniformSpace F
   haveI := isUniformAddGroup_of_addCommGroup (G := F)
-  IsDenseInducing.extendRingHom Padic.isUniformInducing_cast_withVal
-    Padic.isDenseInducing_cast_withVal.dense (uniformContinuous_ratCast_withVal h)
+  Padic.castRingHom (isTopologicallyNilpotent_natCast h)
+    (Nat.cast_ne_zero.mpr hp.out.ne_zero).isUnit
 
 lemma continuous_padicRingHom (h : valuation F p < 1) : Continuous (padicRingHom F p h) :=
   letI := IsTopologicalAddGroup.rightUniformSpace F
   haveI := isUniformAddGroup_of_addCommGroup (G := F)
-  IsDenseInducing.continuous_extendRingHom _ _ _
+  Padic.continuous_castRingHom _ _
 
 variable (F p) in
 /-- A local field of characteristic zero and residue characteristic `p` is a `ℚ_[p]`-algebra. -/

@@ -1,8 +1,10 @@
 import TateThesis.Basic
 import TateThesis.ForMathlib.NumberTheory.LocalField
+import TateThesis.ForMathlib.NumberTheory.Padics.RingHom
 import TateThesis.ForMathlib.RingTheory.Trace
 import TateThesis.ForMathlib.Topology.Algebra.Group.LocallyCompactSubgroup
 import TateThesis.ForMathlib.Topology.Algebra.PontryaginDual
+import TateThesis.ForMathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 import TateThesis.GlobalTheory.AdditiveCharacter
 import TateThesis.GlobalTheory.Adele
 import TateThesis.GlobalTheory.Completion

@@ -12,6 +12,7 @@ public import TateThesis.LocalTheory.PadicAlgebra
 import Mathlib.Algebra.Module.CharacterModule
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Additive characters of local fields
